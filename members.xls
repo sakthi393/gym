@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+<DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Title>REBORN FITNESS CENTER</Title>
+</DocumentProperties>
+<Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+</Styles>
+<Worksheet ss:Name="Members">
+<Table><Row><Cell><Data ss:Type="String">ID</Data></Cell><Cell><Data ss:Type="String">Date</Data></Cell><Cell><Data ss:Type="String">Day</Data></Cell><Cell><Data ss:Type="String">Client name</Data></Cell><Cell><Data ss:Type="String">Mobile number</Data></Cell><Cell><Data ss:Type="String">Member ID</Data></Cell><Cell><Data ss:Type="String">Package</Data></Cell><Cell><Data ss:Type="String">Payment method</Data></Cell><Cell><Data ss:Type="String">Payment details</Data></Cell><Cell><Data ss:Type="String">Gym fees</Data></Cell><Cell><Data ss:Type="String">Renewal reminder</Data></Cell></Row></Table>
+</Worksheet>
+</Workbook>

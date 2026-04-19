@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REBORN FITNESS CENTER — Members</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1 class="gym-name-bar">REBORN FITNESS CENTER</h1>
+        <div class="header-top">
+          <div class="brand">
+            <img
+              class="brand-logo"
+              src="/assets/logo.png"
+              alt=""
+              width="280"
+              height="140"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <div class="brand-text">
+              <p class="tagline">Member records, QR payments, and renewal reminders</p>
+            </div>
+          </div>
+          <div class="toolbar" role="search">
+            <label class="search-field">
+              <span class="sr-only">Search members</span>
+              <input
+                type="search"
+                id="member-search"
+                name="memberSearch"
+                autocomplete="off"
+                placeholder="Search name, mobile, member ID, package…"
+              />
+            </label>
+            <div class="report-actions">
+              <button type="button" class="btn primary toolbar-btn" id="download-report-excel">
+                Report (Excel)
+              </button>
+              <button type="button" class="btn ghost toolbar-btn" id="download-report-pdf">
+                Report (PDF)
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <h2 id="form-title" class="panel-title">Add / edit member</h2>
+          <p class="hint">Day is filled automatically from the entry date. Payment method is QR.</p>
+
+          <form id="member-form" class="form" novalidate>
+            <input type="hidden" id="record-id" name="id" value="" />
+
+            <div class="field-row">
+              <label class="field">
+                <span>Date</span>
+                <input type="date" id="date" name="date" required />
+              </label>
+              <label class="field">
+                <span>Day</span>
+                <input type="text" id="day" name="day" readonly placeholder="Auto" />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Client name</span>
+                <input type="text" id="clientName" name="clientName" autocomplete="name" required />
+              </label>
+              <label class="field">
+                <span>Mobile number</span>
+                <input
+                  type="tel"
+                  id="mobileNumber"
+                  name="mobileNumber"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  required
+                />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Member ID</span>
+              <input type="text" id="memberId" name="memberId" required />
+            </label>
+
+            <label class="field">
+              <span>Package</span>
+              <select id="packageMode" name="packageMode" required>
+                <option value="">Select a package…</option>
+                <option value="cardio">Cardio</option>
+                <option value="workout">Workout</option>
+                <option value="cardio with workout">Cardio with workout</option>
+                <option value="workout 3 month">Workout 3 month</option>
+                <option value="cardio 3 month">Cardio 3 month</option>
+              </select>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Gym fees (₹)</span>
+                <input type="number" id="gymFees" name="gymFees" min="0" step="1" required />
+              </label>
+              <label class="field">
+                <span>Renewal reminder</span>
+                <input type="date" id="renewalReminder" name="renewalReminder" required />
+              </label>
+            </div>
+
+            <div class="qr-block">
+              <div class="qr-head">
+                <span class="badge">QR</span>
+                <span>Payment details</span>
+              </div>
+              <label class="field">
+                <span class="sr-only">QR payment details</span>
+                <textarea
+                  id="paymentDetails"
+                  name="paymentDetails"
+                  rows="3"
+                  placeholder="UPI ID, transaction ref, or notes from the QR receipt"
+                  required
+                ></textarea>
+              </label>
+            </div>
+
+            <p id="form-errors" class="errors" role="alert" hidden></p>
+
+            <div class="actions">
+              <button type="submit" class="btn primary" id="submit-btn">Save member</button>
+              <button type="button" class="btn ghost" id="reset-btn">Clear form</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-title">
+          <div class="list-head">
+            <h2 id="list-title" class="panel-title">Members</h2>
+            <span id="count-badge" class="count">0</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date / day</th>
+                  <th>Client</th>
+                  <th>Member ID</th>
+                  <th>Package</th>
+                  <th>Fees</th>
+                  <th>Renewal</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="member-rows">
+                <tr class="empty-row">
+                  <td colspan="7">No members yet. Add one using the form.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>
+          Member database: Excel file <code>data/members.xls</code> (sheet
+          <code>Members</code>) on the server — open or edit in Microsoft Excel.
+        </span>
+      </footer>
+    </div>
+
+    <dialog id="detail-dialog" class="dialog">
+      <form method="dialog" class="dialog-form">
+        <h3>REBORN FITNESS CENTER — member details</h3>
+        <dl id="detail-dl" class="detail-dl"></dl>
+        <button type="submit" class="btn primary wide">Close</button>
+      </form>
+    </dialog>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
